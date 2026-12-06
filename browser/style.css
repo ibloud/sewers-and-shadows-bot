@@ -13,8 +13,8 @@
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.chapter-symbol{max-width:8rem}.board-scroll:has(.fixed-3d){padding:2rem .25rem}}
 
 /* Studio breathing signature: decorative mark only; no gameplay timing. */
-.chapter-symbol-center{position:absolute;left:50%;top:53.65%;width:2.2%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);background:#282820;pointer-events:none}
-.chapter-symbol-core{display:block;width:100%;height:100%;background:#ffd19b;animation:symbol-breathe 7s ease-in-out infinite}
+.chapter-symbol-center{position:absolute;left:50%;top:53.65%;width:2.2%;height:0;padding-top:2.2%;transform:translate(-50%,-50%) rotate(45deg);background:#282820;pointer-events:none;z-index:1}
+.chapter-symbol-core{position:absolute;inset:0;display:block;background:#ffd19b;animation:symbol-breathe 7s ease-in-out infinite}
 @keyframes symbol-breathe{0%,100%{opacity:1}50%{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.chapter-symbol-core{animation:none;opacity:1}}
 #cards select{margin-bottom:1rem}#card-log li{margin:1rem 0}
