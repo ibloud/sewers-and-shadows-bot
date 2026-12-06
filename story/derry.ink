@@ -15,6 +15,7 @@ VAR cards_entered = false
 VAR cards_result = ""
 -> entry
 === entry ===
+# scene:entry
 Derry, after rain. Violet waits beside a shuttered shop. Her orange-red costume seams and pale yellow cuffs catch the streetlight. She is a separate person cosplaying Pennywise, not Pennywise in disguise. Two marks glisten in the wet glass: a little arrow and the reflection of a balloon. Violet watches you study them. A familiar shape can be a clue, or merely something you expected to see. The balloon's reflection trembles even when the shop glass is still. Violet does not move until you choose.
 + [Ask Violet to explain the route before following.]
 ~ approach = "asked"
@@ -28,6 +29,7 @@ You notice a sticker beside the stairwell: a small mark repeated below street le
 ~ resolution = "early"
 -> ending
 === street ===
+# scene:street
 A sticker on the shop window points toward a drain-shaped symbol. Across the painted backdrop, a balloon marks a second door. The two signs share a colour, but only one carries the arrow.
 + [Inspect the sticker.]
 ~ sticker = true
@@ -40,6 +42,7 @@ This bubble-free sticker is adapted as a fictional route marker; its arrow is a 
 ~ resolution = "early"
 -> ending
 === false_lead ===
+# scene:false_lead
 The painted door ends at a wall. Its balloon is a reflection, not a route marker. Violet points to the absence of the arrow. A resemblance alone is not evidence. For a moment the reflected balloon seems to float toward you. When you turn, the passage is still empty. You can correct your route or end the night.
 + [Return to the street and check the sticker.] -> street
 + [Return to the lamp niche with Violet.] -> below
@@ -47,6 +50,7 @@ The painted door ends at a wall. Its balloon is a reflection, not a route marker
 ~ resolution = "early"
 -> ending
 === below ===
+# scene:below
 Violet holds a candle beneath a covered lamp niche. Her hoodie is part of the cosplay; the person wearing it remains Violet. Two marks are scratched into the fictional set: an arrow beneath an arch, and a balloon with no arrow. You could use the light, or compare your notes with what you see.
 + [Inspect the candle.]
 ~ candle = true
@@ -69,6 +73,7 @@ A black heavyweight hoodie with a bold front badge. Orange-red details and pale 
 Light catches the same arrow you saw above. The dry passage leads to a table.
 -> table
 === deduction ===
+# scene:deduction
 In your journal, the arrow ends beneath an arch. Violet asks which sign repeats that exact detail, rather than simply looking familiar.
 + [Match the arrow beneath the arch.]
 ~ route = true
@@ -81,12 +86,14 @@ The mark agrees with your record. You have established a route without relying o
 ~ resolution = "early"
 -> ending
 === discovery ===
+# scene:discovery
 Beyond the marked passage, a table waits. The arrow on its edge matches the sketch in your journal. In the reflected glass, the balloon seems to pull away. Violet opens her palm: you have found the route. Whether you sit at the table is a different question.
 + [Finish the investigation without playing.]
 ~ resolution = "evidence"
 -> ending
 + [Continue to the table.] -> table
 === table ===
+# scene:table
 Pennywise waits opposite Violet. The empty chair seems to demand an answer. Violet rests her hand beside the white king, then looks toward the passage: it is still open. You choose Violet's white moves; Pennywise commits a black move before you confirm. Both resolve together under Float Chess rules.
 {approach == "asked": Violet repeats the agreed boundary: you can leave at any time.}
 {sticker: The sticker's arrow is repeated on the table edge. Your clue led here.}
@@ -103,6 +110,7 @@ Pennywise waits opposite Violet. The empty chair seems to demand an answer. Viol
 ~ resolution = "autonomy"
 -> ending
 === return_scene ===
+# scene:return_scene
 {result:
 - "lost": Violet lowers her king. Losing the match does not close the way home.
 - "won": Violet wins the match. Pennywise clears a space beside the board.
@@ -118,6 +126,7 @@ At the next table Violet and Pennywise lay out cards. You can play Float Cards a
 + [Watch Violet place a card, then return to the street.] -> ending
 + [Decline the card scene and return to the street.] -> ending
 === cards_return ===
+# scene:cards_return
 {cards_result:
 - "won": Violet wins the card encounter. Pennywise gathers the spent cards.
 - "lost": Pennywise wins the card encounter. Violet still keeps the way back open.
@@ -127,6 +136,7 @@ At the next table Violet and Pennywise lay out cards. You can play Float Cards a
 + [Return to the street.] -> ending
 
 === ending ===
+# scene:ending
 {resolution == "":
     {result == "won" || result == "lost" || result == "draw" || result == "bounded" || cards_result == "won" || cards_result == "lost" || cards_result == "draw":
         ~ resolution = "strategy"
@@ -151,6 +161,7 @@ The chapter is complete. You may review what you noticed, replay with a differen
 The night ends here. Your next decision belongs to you.
 -> END
 === objects ===
+# scene:objects
 The objects remain part of the story. You may inspect them or visit the shop; neither requires a purchase.
 + [Inspect the sticker again.]
 ~ sticker = true
@@ -171,6 +182,7 @@ Violet's cosplay layer: costume does not erase her identity.
 + [Return to the ending.] -> ending
 
 === journal_entry ===
+# scene:journal_entry
 ~ journal = true
 # item:journal
 A spiral-bound journal lies beside the candle. Violet suggests recording what you noticed before deciding what it means. Record the arrow if you have inspected it; otherwise return to check the sticker. No personal writing is requested.
@@ -181,6 +193,7 @@ You record the arrow beneath the arch, rather than its colour. You can now compa
 + [Close the journal for now.] -> below
 
 === journal_return ===
+# scene:journal_return
 ~ journal = true
 # item:journal
 The journal offers a place to separate what happened from what you expected.
