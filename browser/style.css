@@ -72,4 +72,5 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 @media(max-width:43.99rem){#home .hero-visual{justify-items:start}#home .chapter-symbol{width:min(48vw,11rem)}#home .motion-controls{text-align:left}}
 @media(max-width:24rem){#home .chapter-actions a{width:100%;justify-content:center}}
 
-#scene-art{margin:1.2rem 0;max-width:32rem}#scene-art img{display:block;width:100%;height:auto;border:1px solid var(--outline);border-radius:.65rem}#scene-art figcaption{color:var(--muted);font-size:.9rem;line-height:1.5;margin-top:.4rem}#story-choices details{width:100%;padding:.5rem .8rem;border:1px solid var(--outline);border-radius:.5rem}#story-choices summary{min-height:3rem;line-height:1.5;padding:.6rem 0;cursor:pointer}#story-choices .secondary-choices{display:grid;gap:.55rem;margin-bottom:.5rem}#story-choices button{min-height:3rem}#story-choices summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.chapter-exits{width:100%;border-top:1px solid var(--outline);padding-top:.65rem}.chapter-exits button{font-weight:400;background:transparent}
