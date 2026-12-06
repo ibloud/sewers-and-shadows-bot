@@ -16,6 +16,20 @@
     const other=choices.filter(c=>!primary.includes(c)&&!exits.includes(c));if(other.length){const detail=document.createElement('details'),summary=document.createElement('summary'),group=document.createElement('div');summary.textContent='Other inspections, return or leave ('+other.length+')';group.className='secondary-choices';other.forEach(c=>group.append(make(c)));detail.append(summary,group);host.append(detail);}
     if(exits.length){const group=document.createElement('div');group.className='secondary-choices chapter-exits';group.setAttribute('aria-label','Ways to leave');exits.forEach(c=>group.append(make(c)));host.append(group);}
   }
+  // Reviewed manga art is atmospheric, never a substitute for written clues.
+  const sceneArtwork = {
+    entry: ['derry-arrival.webp','Violet in her dark theatrical costume on a rain-soaked street.'],
+    street: ['derry-arrival.webp','Violet in her dark theatrical costume on a rain-soaked street.'],
+    false_lead: ['derry-arrival.webp','Violet on the rain-soaked street, still considering the signs.'],
+    discovery: ['derry-deduction.webp','Violet approaches a stone arch and stairway holding a candle.'],
+    ending: ['derry-ending.webp','Violet looks toward the illuminated stairs and the open street.']
+  };
+  function showSceneArt(scene){
+    const figure=$('chapter-art'),art=sceneArtwork[scene];figure.replaceChildren();figure.hidden=!art;if(!art)return;
+    const img=document.createElement('img');img.src='./story-art/'+art[0];img.alt=art[1];img.decoding='async';
+    const cap=document.createElement('figcaption');cap.textContent='Manga concept illustration — the written story controls all clues and outcomes.';
+    img.addEventListener('error',()=>{figure.hidden=true;});figure.append(img,cap);
+  }
   function showItem(key){
     const panel=$('item-preview'),product=window.STORY_PRODUCTS[key];panel.replaceChildren();panel.hidden=!product;if(!product)return;
     const title=document.createElement('h3');title.textContent=product.title;
@@ -32,6 +46,7 @@
     while(story.canContinue){const text=story.Continue().trim();if(text){const p=document.createElement('p');p.textContent=text;paragraphs.push(text);$('story-text').append(p);}for(const tag of story.currentTags){if(tag.startsWith('item:'))item=tag.slice(5);if(tag.startsWith('scene:'))cachedScene=tag.slice(6);}if(story.currentTags.includes('encounter:chess'))launch=true;if(story.currentTags.includes('encounter:cards'))launchCards=true;}
     if(!paragraphs.length)for(const text of cachedText){const p=document.createElement('p');p.textContent=text;$('story-text').append(p);}
     else {cachedText=paragraphs;cachedItem=item;}
+    showSceneArt(cachedScene);
     showItem(cachedItem);
     showChoices();
     $('chapter-status').textContent=story.variablesState.$('ended')?'Chapter complete':'Chapter in progress';
