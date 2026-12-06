@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});const p=await b.newPage({viewport:{width:820,height:1100}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
-const click=t=>p.getByRole('button',{name:t,exact:false}).click();
+const click=async t=>{let button=p.getByRole('button',{name:t,exact:false});if(!await button.count()){const d=p.locator('#story-choices details');if(await d.count()&&!await d.evaluate(el=>el.open))await d.locator('summary').click();button=p.getByRole('button',{name:t,exact:false});}await button.click();};
 async function entry(){await click('Ask Violet');await click('Inspect the sticker.');await click('Follow Violet');await click('Inspect the hoodie.');await click('Inspect the candle.');await click('Use the candle');await click('Begin the bounded');}
 await p.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:4173/');await entry();await p.locator('#view-3d').click();assert.equal(await p.locator('#view-3d').getAttribute('aria-pressed'),'true');await p.locator('#from').selectOption('e2');await p.locator('#action').selectOption('e2:e4::');await p.locator('#confirm').click();await p.waitForFunction(()=>document.querySelector('#history').textContent.includes('Turn 1:'));
 fs.mkdirSync('docs/captures',{recursive:true});await p.screenshot({path:'docs/captures/chess-820.png',fullPage:true});
