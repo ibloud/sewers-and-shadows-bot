@@ -1,6 +1,9 @@
 'use strict';
 (() => {
   const $=id=>document.getElementById(id);
+  const motion=$('symbol-motion'),mark=document.querySelector('.chapter-symbol'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function motionState(){motion.disabled=reduced.matches;$('symbol-motion-status').textContent=reduced.matches?'Symbol stays still because Reduce Motion is enabled.':motion.getAttribute('aria-pressed')==='true'?'Symbol animation paused.':'Symbol animation active.';}
+  motion.addEventListener('click',()=>{const paused=motion.getAttribute('aria-pressed')!=='true';motion.setAttribute('aria-pressed',String(paused));motion.textContent=paused?'Resume symbol animation':'Pause symbol animation';mark.classList.toggle('motion-paused',paused);motionState();});if(reduced.addEventListener)reduced.addEventListener('change',motionState);else if(reduced.addListener)reduced.addListener(motionState);motionState();
   let story=new inkjs.Story(window.DERRY_STORY), cachedText=[], cachedItem='', cachedScene='entry';
   const save=()=>{try{sessionStorage.setItem('derry-story-v3',JSON.stringify({ink:story.state.ToJson(),text:cachedText,item:cachedItem,scene:cachedScene}));}catch{}};
   // Restore story choices, never infer an engine result from saved presentation.
@@ -67,9 +70,7 @@
       story.variablesState.$('result',result);story.ChoosePathString('return_scene');render();return true;
     }
   };
-  const motion=$('symbol-motion'),mark=document.querySelector('.chapter-symbol'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  function motionState(){motion.disabled=reduced.matches;$('symbol-motion-status').textContent=reduced.matches?'Symbol stays still because Reduce Motion is enabled.':'';}
-  motion.addEventListener('click',()=>{const paused=motion.getAttribute('aria-pressed')!=='true';motion.setAttribute('aria-pressed',String(paused));motion.textContent=paused?'Resume symbol animation':'Pause symbol animation';mark.classList.toggle('motion-paused',paused);});reduced.addEventListener('change',motionState);motionState();
+
   $('chapter-replay').addEventListener('click',()=>{story=new inkjs.Story(window.DERRY_STORY);cachedScene='entry';cachedText=[];cachedItem='';render();});
   render();
 })();
