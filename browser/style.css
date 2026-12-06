@@ -33,3 +33,41 @@ main>section>.eyebrow{margin-block-end:.5rem}
 main>section>.eyebrow+h2{margin-block-start:0}
 .hero{padding-block:var(--section-inset) 0}
 #chapter,#cards,.prose{max-width:72ch;width:100%;justify-self:start}
+
+/* Chapter opening: compact, editorial, accessible; retain the existing Derry palette. */
+header,main{width:min(100%,68rem);padding-inline:clamp(1rem,3vw,2.5rem)}
+header{align-items:center;gap:.5rem 1.5rem;padding-block:.75rem}
+header nav{gap:.25rem 1.1rem}
+header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
+.wordmark{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+#home.hero{grid-template-columns:minmax(0,1fr);gap:clamp(1.25rem,3vw,2.5rem);padding-block:clamp(1rem,3vw,2.25rem);align-items:center}
+#home .hero-copy{min-width:0}
+#home h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(2.8rem,5.7vw,4.8rem);line-height:1.06;margin:.5rem 0 1rem;color:var(--text)}
+#home h1 em{display:block;color:var(--accent);font-style:italic;font-weight:400}
+#home .eyebrow{font-size:.8rem;margin-bottom:.5rem}
+#home .intro{max-width:45ch;font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.55;margin-bottom:1rem}
+#home .chapter-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-block:1.1rem}
+#home .chapter-actions a{margin:0;gap:.6rem;min-height:2.4rem}
+#home .chapter-status-line{font-size:.9rem;color:var(--muted)}
+#home .chapter-symbol{max-width:18rem;width:min(100%,15rem)}
+#home .hero-visual{min-width:0;display:grid;justify-items:center;gap:.8rem}
+#home .motion-controls{max-width:100%;text-align:center}
+#home .motion-controls button{font-size:.85rem}
+#symbol-motion-status{font-size:.85rem;margin:.4rem 0 0}
+#home .chapter-symbol img{border-radius:1rem}
+#chapter{max-width:72ch;justify-self:center;background:var(--surface);border:1px solid var(--outline);border-radius:.9rem;padding:clamp(1rem,3vw,1.75rem)}
+#chapter .chapter-heading{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;justify-content:space-between;margin-bottom:.65rem}
+#chapter .chapter-heading h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.65rem,3vw,2.3rem);font-weight:500}
+#chapter-status{font-size:.85rem;color:var(--muted);margin:0}
+#story-text p{max-width:64ch;margin:.7rem 0}
+#story-choices{margin-block:1.25rem;gap:.55rem}
+#story-choices button{text-align:left;min-height:2.4rem;max-width:100%;padding:.65rem .9rem;background:#181a18}
+#story-choices button:hover:enabled{background:var(--surface)}
+#chapter .chapter-footer{border-top:1px solid var(--outline);padding-top:.8rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+#chapter .chapter-footer p{font-size:.9rem;margin:0;color:var(--muted);flex:1 1 15rem}
+#chapter-replay{font-size:.9rem}
+#chapter #item-preview{margin-block:1rem;background:var(--bg);border-radius:.5rem}
+#chapter #item-preview h3{margin-top:0}
+@media(min-width:44rem){#home.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}}
+@media(max-width:43.99rem){#home .hero-visual{justify-items:start}#home .chapter-symbol{width:min(48vw,11rem)}#home .motion-controls{text-align:left}}
+@media(max-width:24rem){#home .chapter-actions a{width:100%;justify-content:center}}
