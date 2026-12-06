@@ -2,6 +2,12 @@
 
 A layered Discord chess-variant prototype maintained within the Loptr Lab ecosystem. See [bot setup, commands, and limitations](bot/README.md).
 
+## Free non-commercial fan demonstration
+
+Free, unofficial fan-made demonstration for educational and non-commercial play. It references Stephen King's IT, including Pennywise and Derry; third-party rights remain with their respective owners. Violet is a separate original project character. No affiliation, endorsement or license is claimed. The project relies on a good-faith fair-use position; fair use is context-specific and has not been legally determined. No payment, sign-in or purchase is required. Optional external shop links lead to separate commercial sites.
+
+[Fair use guidance (U.S. Copyright Office)](https://www.copyright.gov/fair-use/more-info.html) · [Creative provenance](docs/PROVENANCE.md)
+
 ## Browser review — play before sign-in
 
 A local human-versus-opponent Float Chess slice reuses the existing engine and heuristic evaluator. The review chapter follows Violet, a separate character cosplaying Pennywise, through Derry and a bounded match against Pennywise; narration is scripted. No Discord, account, model key or paid service is required.
