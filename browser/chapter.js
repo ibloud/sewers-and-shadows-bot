@@ -2,9 +2,9 @@
 (() => {
   const $=id=>document.getElementById(id);
   let story=new inkjs.Story(window.DERRY_STORY), cachedText=[], cachedItem='';
-  const save=()=>{try{sessionStorage.setItem('derry-story',JSON.stringify({ink:story.state.ToJson(),text:cachedText,item:cachedItem}));}catch{}};
+  const save=()=>{try{sessionStorage.setItem('derry-story-v2',JSON.stringify({ink:story.state.ToJson(),text:cachedText,item:cachedItem}));}catch{}};
   // Restore story choices, never infer an engine result from saved presentation.
-  try { const saved=sessionStorage.getItem('derry-story');if(saved){const snapshot=JSON.parse(saved);story.state.LoadJson(snapshot.ink);cachedText=snapshot.text||[];cachedItem=snapshot.item||'';if(story.variablesState.$('cards_entered')&&!story.variablesState.$('cards_result')){story.variablesState.$('cards_result','left');story.ChoosePathString('cards_return');}else if(story.variablesState.$('encounter')&&!story.variablesState.$('result')){story.variablesState.$('result','left');story.ChoosePathString('return_scene');}}} catch {story=new inkjs.Story(window.DERRY_STORY);}
+  try { const saved=sessionStorage.getItem('derry-story-v2');if(saved){const snapshot=JSON.parse(saved);story.state.LoadJson(snapshot.ink);cachedText=snapshot.text||[];cachedItem=snapshot.item||'';if(story.variablesState.$('cards_entered')&&!story.variablesState.$('cards_result')){story.variablesState.$('cards_result','left');story.ChoosePathString('cards_return');}else if(story.variablesState.$('encounter')&&!story.variablesState.$('result')){story.variablesState.$('result','left');story.ChoosePathString('return_scene');}}} catch {story=new inkjs.Story(window.DERRY_STORY);}
   function showItem(key){
     const panel=$('item-preview'),product=window.STORY_PRODUCTS[key];panel.replaceChildren();panel.hidden=!product;if(!product)return;
     const title=document.createElement('h3');title.textContent=product.title;
