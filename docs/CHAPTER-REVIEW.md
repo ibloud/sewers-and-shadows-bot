@@ -81,3 +81,7 @@ Verification scope: new regression cases cover early close, recoverable false le
 ## Interactive front-page refinement — 6 December 2026
 
 The opening now uses a two-part editorial title, the existing breathing symbol, a direct chapter action and a quieter input/rules action. The story reader has a consistent reading measure, status announcement, large choice controls and separate replay area. All previous HTML control IDs and local asset paths are retained; version query strings are synchronized to derry-story-v2. No new images, fonts, mechanics or external dependencies. Violet’s Revenge: The Forensics Trail is a separate non-canon evidence-review exercise and a possible optional companion reference, not an in-story destination. No change to the Yellow Door or its map. Physical iPad/Safari/VoiceOver and real browser layout acceptance remain outstanding.
+
+## Main-branch review gate — 6 December 2026
+
+Owner authorized merging the chapter revision for review. The four repository test files were executed with their exact source in isolated JavaScript using minimal CommonJS/test/assert/file adapters: 16 original chess assertions and 33 named tests (23 Ink, seven session, three cards) passed. This is not a native Node build or real browser run. Public hosting, physical iPad/VoiceOver and third-party adaptation clearance remain unverified. Any cross-project link should describe this as a separate review record, not a released playable destination. No shared inventory, authentication, canon, or engine integration is authorized.
