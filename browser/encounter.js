@@ -24,5 +24,6 @@
  $('mode-note').textContent=active?(kind==='chess'?'Three resolved turns, an engine result, or leave. Three turns is not a win.':'Complete the hand or leave at any time.')+' Refreshing restarts the game.':'Play independently of the story. No story progress is changed.';
  function complete(result){if(!active)return false;if(!record(storage,kind,token,result))return false;location.replace('./index.html#chapter');return true;}
  root.EncounterPage={ready:true,story:active,complete};
+ if(active)document.querySelector('.wordmark').addEventListener('click',e=>{e.preventDefault();$(kind==='chess'?'finish':'card-leave').click();});
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 })(typeof window!=='undefined'?window:globalThis);

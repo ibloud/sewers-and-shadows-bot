@@ -22,6 +22,6 @@
   if(busy||!selected||match.closed)return;const card=selected,round=match.round;busy=true;render();
   requestAnimationFrame(()=>{const result=match.play(card,round);selected='';busy=false;render();if(!result.ok)$('cards-status').textContent=result.reason;(match.closed?(page.story?$('card-return'):$('card-restart')):$('card-choice')).focus();});
  });
- $('card-leave').addEventListener('click',()=>{if(busy)return;if(!match.closed)match.leave();if(page.story)returnStory();else render();});
+ $('card-leave').addEventListener('click',()=>{if(busy)return;if(!match.closed)match.leave();render();if(page.story)returnStory();});
  $('card-return').addEventListener('click',()=>{if(match.closed&&page.story)returnStory();});
 })();

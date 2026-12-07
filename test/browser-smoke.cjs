@@ -97,6 +97,14 @@ const assert = require('node:assert/strict');
   await page.setViewportSize({width:1440,height:1100});await page.locator('#play').scrollIntoViewIfNeeded();
   if(process.env.SCREENSHOT_PATH)await page.screenshot({path:process.env.SCREENSHOT_PATH,fullPage:true});
   await page.locator('#finish').click();await page.waitForURL('**/index.html#chapter');
+  // Story card encounter returns a real leave result and retains the chess result.
+  await page.getByRole('button',{name:'Play Float Cards',exact:false}).click();
+  await page.waitForURL('**/float-cards.html?encounter=*');
+  assert.equal(await page.locator('#chapter').count(),0);
+  await page.locator('#card-hand button').first().click();await page.locator('#card-confirm').click();
+  await page.waitForFunction(()=>document.querySelectorAll('#card-hand button').length===5);
+  await page.locator('#card-leave').click();await page.waitForURL('**/index.html#chapter');
+  assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('derry-story-v3')).pending),null);
   const before=await page.evaluate(()=>sessionStorage.getItem('derry-story-v3'));
   await page.goto(new URL('float-cards.html',page.url()).href);
   assert.equal(await page.locator('#card-hand button').count(),6);
