@@ -13,8 +13,8 @@
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.chapter-symbol{max-width:8rem}.board-scroll:has(.fixed-3d){padding:2rem .25rem}}
 
 /* Studio breathing signature: decorative mark only; no gameplay timing. */
-.chapter-symbol-center{position:absolute;left:50%;top:53.65%;width:2.2%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);background:#282820;pointer-events:none}
-.chapter-symbol-core{display:block;width:100%;height:100%;background:#ffd19b;animation:symbol-breathe 7s ease-in-out infinite}
+.chapter-symbol-center{position:absolute;left:50%;top:53.65%;width:2.2%;height:0;padding-top:2.2%;transform:translate(-50%,-50%) rotate(45deg);background:#282820;pointer-events:none;z-index:1}
+.chapter-symbol-core{position:absolute;inset:0;display:block;background:#ffd19b;animation:symbol-breathe 7s ease-in-out infinite}
 @keyframes symbol-breathe{0%,100%{opacity:1}50%{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.chapter-symbol-core{animation:none;opacity:1}}
 #cards select{margin-bottom:1rem}#card-log li{margin:1rem 0}
@@ -76,3 +76,24 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 .chapter-exits{width:100%;border-top:1px solid var(--outline);padding-top:.65rem}.chapter-exits button{font-weight:400;background:transparent}
 
 #chapter-art{margin:1.25rem 0;border:1px solid var(--outline);border-radius:.75rem;padding:.6rem;min-width:0}#chapter-art[hidden]{display:none}#chapter-art img{display:block;width:100%;height:auto;border-radius:.45rem}#chapter-art figcaption{font-size:.9rem;color:var(--muted);line-height:1.55;margin:.65rem .25rem .2rem}
+
+/* Keep narrative and its next decisions together; media is supplemental. */
+#chapter{max-width:none;width:100%}
+.chapter-layout,.chapter-reading,#chapter-media{min-width:0}
+.chapter-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
+#story-heading,#play-title,#cards-title{scroll-margin-block-start:1rem}
+#story-text p:first-child{margin-block-start:0}
+#story-choices{grid-template-columns:minmax(0,1fr);margin-block:.8rem 0;gap:.5rem}
+#story-choices:empty{display:none}
+#story-choices>*{min-width:0}
+#story-choices button{width:100%;min-height:2.4rem}
+#story-choices .secondary-choices{display:grid;gap:.5rem}
+#story-choices details{margin:0}
+#chapter-media{display:grid;gap:.75rem}
+#chapter-media #chapter-art,#chapter-media #item-preview{margin:0}
+#chapter-media #chapter-art img,#chapter-media #item-preview img{max-height:12rem;width:100%;object-fit:contain}
+#chapter-media #chapter-art figcaption{font-size:.85rem}
+#chapter .chapter-footer{margin-block-start:1rem}
+@media(min-width:58rem){
+  #chapter.has-scene-media .chapter-layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.25rem}
+}
