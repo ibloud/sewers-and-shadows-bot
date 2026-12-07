@@ -135,19 +135,23 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 .game-page #mode-note{font-size:.9rem}
 .game-page .hand-title{font-size:1.3rem;margin:.75rem 0 .5rem}
 .card-hand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55rem;margin:.5rem 0 1rem}
-.card-face{background:#f4efdf;color:#151a16;min-width:0;min-height:4.5rem;aspect-ratio:3/4;font-size:clamp(1.25rem,3vw,2rem);font-weight:750;padding:.3rem;border:3px solid transparent;overflow-wrap:normal}
 .card-face.red-suit{color:#8c1c29}
-.card-face[aria-pressed=true]{border-color:#bb7800;outline:3px solid var(--accent);outline-offset:2px}
 .game-page #card-choice{margin-bottom:.6rem}
 .game-page #card-return{margin-top:.75rem}
 @media(max-width:49rem){.game-page .play-layout{grid-template-columns:minmax(0,1fr)}.game-page .board-scroll{max-width:100%}}
 @media(max-width:35rem){.card-hand{grid-template-columns:repeat(3,minmax(0,1fr))}.game-page .play-header button{width:100%}}
 
 /* Float Cards: optional decoration, persistent rank text, unchanged rules. */
-.card-face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;aspect-ratio:auto;min-height:5rem;padding:.3rem;background:#f4efdf;color:#151a16;overflow:hidden}
-.card-face .card-illustration{width:100%;aspect-ratio:5/7;object-fit:contain;display:block;border-radius:.25rem;max-width:100%}
 .card-rank-label{display:block;font-size:clamp(1.25rem,3vw,2rem);line-height:1.15;font-weight:750}
-.card-face:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .opponent-commitment{display:flex;align-items:center;gap:.6rem;margin:.4rem 0 .8rem;color:inherit}.opponent-commitment .card-illustration{width:3rem;height:auto;aspect-ratio:5/7;object-fit:contain}
 .card-last-reveal{display:flex;flex-wrap:wrap;gap:.7rem;margin:.6rem 0 1rem}.card-reveal-face{display:flex;gap:.4rem;align-items:center;min-width:0;flex:1 1 12rem;margin:0}.card-reveal-face .card-illustration{width:3rem;aspect-ratio:5/7;object-fit:contain}.card-reveal-face figcaption{overflow-wrap:anywhere}
 .opponent-commitment[hidden],.card-last-reveal[hidden]{display:none}
+
+/* The illustrated card is the control, not a picture on a second card. */
+.card-hand .card-face{display:grid;place-items:center;min-width:0;min-height:44px;width:100%;aspect-ratio:5/7;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;color:#151a16}
+.card-hand .card-face .card-illustration{display:block;width:100%;height:auto;aspect-ratio:5/7;object-fit:contain;border-radius:0;max-width:100%}
+.card-hand .card-face.card-fallback{background:#f4efdf;border-radius:.4rem;border:1px solid #a29883;padding:.3rem}
+.card-hand .card-face.red-suit{color:#8c1c29}
+.card-hand .card-face[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+.card-hand .card-face:focus-visible{outline:3px dashed #ffdc85;outline-offset:3px}
+.card-hand .card-face[aria-pressed=true]:focus-visible{outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 6px #ffdc85}

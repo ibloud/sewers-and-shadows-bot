@@ -4,7 +4,7 @@
  const $=id=>document.getElementById(id);let match=null,selected='',busy=false;
  const cardName=card=>card.replace('♠',' of spades').replace('♥',' of hearts').replace('♦',' of diamonds').replace('♣',' of clubs');
  function addArt(host,source){if(!source)return;const img=document.createElement('img');img.className='card-illustration';img.alt='';img.decoding='async';img.addEventListener('error',()=>img.remove(),{once:true});img.src=source;host.append(img);}
- function addFace(host,card){addArt(host,window.FloatCardsArt?.path(card));const label=document.createElement('span');label.className='card-rank-label';label.textContent=card;host.append(label);}
+ function addFace(host,card){const source=window.FloatCardsArt?.path(card);const fallback=()=>{if(host.classList.contains('card-fallback'))return;host.classList.add('card-fallback');const label=document.createElement('span');label.className='card-rank-label';label.textContent=card;host.append(label);};if(!source){fallback();return;}const img=document.createElement('img');img.className='card-illustration';img.alt='';img.decoding='async';img.addEventListener('error',()=>{img.remove();fallback();},{once:true});host.append(img);img.src=source;}
  const outcome=()=>match.game.status==='won-w'?'won':match.game.status==='won-b'?'lost':match.game.status==='draw'?'draw':'left';
  function updateSelection(){ $('card-choice').value=selected;$('card-confirm').disabled=busy||match.closed||!selected;for(const b of $('card-hand').children)b.setAttribute('aria-pressed',String(b.dataset.card===selected)); }
  function returnStory(){if(!page.complete(outcome()))$('cards-status').textContent='Unable to save the encounter result. Retry Return to story.'; }
