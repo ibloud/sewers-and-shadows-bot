@@ -4,6 +4,25 @@
   const match = new Match();
   const $ = id => document.getElementById(id);
   const names = { K:'king', Q:'queen', R:'rook', B:'bishop', N:'knight', P:'pawn' };
+  // Original vector silhouettes: no icon font, external artwork, or network request.
+  const piecePaths = {
+    P:['M24 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z','M20 18h8l2 11 6 6v6H12v-6l6-6Z'],
+    R:['M10 6h7v7h5V6h5v7h5V6h7v13l-7 5v9l5 3v5H11v-5l5-3v-9l-6-5Z'],
+    N:['M10 41v-7l6-9 7-8-6 2-7 7-5-4 3-11 9-5 5 5 4-4 2 9c5 8 1 16-1 20l3 5Z'],
+    B:['M24 4c-3 7-12 12-12 21 0 5 4 8 8 9l-7 3v4h22v-4l-7-3c4-1 8-4 8-9 0-6-4-11-8-15l-7 10','M20 34h8'],
+    Q:['M7 13l7 5 3-10 7 10 7-10 3 10 7-5-6 17-3 5 5 3v3H11v-3l5-3-3-5Z','M14 30h20','M5 9a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM15 5a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM29 5a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM39 9a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z'],
+    K:['M24 3v13M18 9h12','M24 19c-4-7-14-8-15 1-1 5 4 10 7 14l-5 4v3h26v-3l-5-4c3-4 8-9 7-14-1-9-11-8-15-1Z','M16 34h16']
+  };
+  function pieceIcon(p) {
+    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 48 48');
+    svg.setAttribute('class','chess-piece '+(p.color==='w'?'piece-white':'piece-black'));
+    svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+    for(const d of piecePaths[p.type]||[]){
+      const path=document.createElementNS(ns,'path');path.setAttribute('d',d);svg.append(path);
+    }
+    return svg;
+  }
   const abilities = {mirrorShift:'Mirror Shift',floatJump:'Float Jump',sewerSlide:'Sewer Slide',redBalloon:'Red Balloon',castleK:'Castle kingside',castleQ:'Castle queenside'};
   let source = '', selection = null, actions = [], replay = 'live', busy = false;
   const describe = m => `${m.from} → ${m.to}${m.special ? ' · '+abilities[m.special] : ''}${m.promotion ? ' · promote to '+names[m.promotion] : ''}`;
@@ -35,11 +54,14 @@
       const square='abcdefgh'[c]+rank, p=snapshot.squares[square];
       const b=document.createElement('button'); b.type='button'; b.dataset.square=square;
       const available = replay==='live' && actions.some(m=>m.to===square);
-      b.className='square'+((rank+c)%2 ? ' light':'')+(square===source&&replay==='live'?' selected':'')+(available?' available':'');
+      b.className='square'+((rank+c)%2===0 ? ' light':'')+(square===source&&replay==='live'?' selected':'')+(available?' available':'');
       b.setAttribute('aria-label', `${square}, ${p ? (p.color==='w'?'white ':'black ')+names[p.type] : 'empty'}${available?', available destination':''}`);
       b.setAttribute('aria-pressed',String(square===source && replay==='live'));
       const coords=document.createElement('span');coords.className='coordinate';coords.textContent=square;
-      const piece=document.createElement('span');piece.textContent=(p ? p.color.toUpperCase()+p.type : '—')+(available?' •':'');
+      coords.setAttribute('aria-hidden','true');
+      const piece=document.createElement('span');piece.className='piece-slot';piece.setAttribute('aria-hidden','true');
+      if(p)piece.append(pieceIcon(p));
+      if(available){const marker=document.createElement('span');marker.className='destination-marker';marker.textContent='•';piece.append(marker);}
       b.append(coords,piece);
       // Keep read-only snapshots inspectable by keyboard.
       b.addEventListener('click',()=>boardChoice(square)); $('board').append(b);
