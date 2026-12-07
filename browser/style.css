@@ -142,3 +142,12 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 .game-page #card-return{margin-top:.75rem}
 @media(max-width:49rem){.game-page .play-layout{grid-template-columns:minmax(0,1fr)}.game-page .board-scroll{max-width:100%}}
 @media(max-width:35rem){.card-hand{grid-template-columns:repeat(3,minmax(0,1fr))}.game-page .play-header button{width:100%}}
+
+/* Float Cards: optional decoration, persistent rank text, unchanged rules. */
+.card-face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;aspect-ratio:auto;min-height:5rem;padding:.3rem;background:#f4efdf;color:#151a16;overflow:hidden}
+.card-face .card-illustration{width:100%;aspect-ratio:5/7;object-fit:contain;display:block;border-radius:.25rem;max-width:100%}
+.card-rank-label{display:block;font-size:clamp(1.25rem,3vw,2rem);line-height:1.15;font-weight:750}
+.card-face:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opponent-commitment{display:flex;align-items:center;gap:.6rem;margin:.4rem 0 .8rem;color:inherit}.opponent-commitment .card-illustration{width:3rem;height:auto;aspect-ratio:5/7;object-fit:contain}
+.card-last-reveal{display:flex;flex-wrap:wrap;gap:.7rem;margin:.6rem 0 1rem}.card-reveal-face{display:flex;gap:.4rem;align-items:center;min-width:0;flex:1 1 12rem;margin:0}.card-reveal-face .card-illustration{width:3rem;aspect-ratio:5/7;object-fit:contain}.card-reveal-face figcaption{overflow-wrap:anywhere}
+.opponent-commitment[hidden],.card-last-reveal[hidden]{display:none}
