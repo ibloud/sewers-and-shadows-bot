@@ -43,7 +43,8 @@
     const note=document.createElement('p');note.textContent='Opens the shop in a new tab. Purchase is optional.';
     panel.append(title,image,fallback,link,note);
   }
-  function render(){
+  function focusScene(id){const heading=$(id);heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'auto'});}
+  function render(advance=true){
     $('story-text').replaceChildren();$('story-choices').replaceChildren();
     let launch=false, launchCards=false;const paragraphs=[];let item='';
     while(story.canContinue){const text=story.Continue().trim();if(text){const p=document.createElement('p');p.textContent=text;paragraphs.push(text);$('story-text').append(p);}for(const tag of story.currentTags){if(tag.startsWith('item:'))item=tag.slice(5);if(tag.startsWith('scene:'))cachedScene=tag.slice(6);}if(story.currentTags.includes('encounter:chess'))launch=true;if(story.currentTags.includes('encounter:cards'))launchCards=true;}
@@ -51,13 +52,16 @@
     else {cachedText=paragraphs;cachedItem=item;}
     showSceneArt(cachedScene);
     showItem(cachedItem);
+    const hasMedia=!$('chapter-art').hidden||!$('item-preview').hidden;
+    $('chapter-media').hidden=!hasMedia;
+    $('chapter').classList.toggle('has-scene-media',hasMedia);
     showChoices();
     $('chapter-status').textContent=story.variablesState.$('ended')?'Chapter complete':'Chapter in progress';
     save();
     $('cards').hidden=!launchCards;
-    if(launchCards){$('play').hidden=true;document.dispatchEvent(new Event('chapter-cards'));$('cards-title').focus();}
-    else if(launch){$('play').hidden=false;document.dispatchEvent(new Event('chapter-chess'));$('play-title').focus();}
-    else {$('play').hidden=true;$('story-heading').focus();}
+    if(launchCards){$('play').hidden=true;document.dispatchEvent(new Event('chapter-cards'));if(advance)focusScene('cards-title');}
+    else if(launch){$('play').hidden=false;document.dispatchEvent(new Event('chapter-chess'));if(advance)focusScene('play-title');}
+    else {$('play').hidden=true;if(advance)focusScene('story-heading');}
   }
   window.ChapterBridge={
     completeCards(result){
@@ -72,5 +76,5 @@
   };
 
   $('chapter-replay').addEventListener('click',()=>{story=new inkjs.Story(window.DERRY_STORY);cachedScene='entry';cachedText=[];cachedItem='';render();});
-  render();
+  render(false);
 })();
