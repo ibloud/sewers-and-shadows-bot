@@ -76,3 +76,24 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 .chapter-exits{width:100%;border-top:1px solid var(--outline);padding-top:.65rem}.chapter-exits button{font-weight:400;background:transparent}
 
 #chapter-art{margin:1.25rem 0;border:1px solid var(--outline);border-radius:.75rem;padding:.6rem;min-width:0}#chapter-art[hidden]{display:none}#chapter-art img{display:block;width:100%;height:auto;border-radius:.45rem}#chapter-art figcaption{font-size:.9rem;color:var(--muted);line-height:1.55;margin:.65rem .25rem .2rem}
+
+/* Keep narrative and its next decisions together; media is supplemental. */
+#chapter{max-width:none;width:100%}
+.chapter-layout,.chapter-reading,#chapter-media{min-width:0}
+.chapter-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
+#story-heading,#play-title,#cards-title{scroll-margin-block-start:1rem}
+#story-text p:first-child{margin-block-start:0}
+#story-choices{grid-template-columns:minmax(0,1fr);margin-block:.8rem 0;gap:.5rem}
+#story-choices:empty{display:none}
+#story-choices>*{min-width:0}
+#story-choices button{width:100%;min-height:2.4rem}
+#story-choices .secondary-choices{display:grid;gap:.5rem}
+#story-choices details{margin:0}
+#chapter-media{display:grid;gap:.75rem}
+#chapter-media #chapter-art,#chapter-media #item-preview{margin:0}
+#chapter-media #chapter-art img,#chapter-media #item-preview img{max-height:12rem;width:100%;object-fit:contain}
+#chapter-media #chapter-art figcaption{font-size:.85rem}
+#chapter .chapter-footer{margin-block-start:1rem}
+@media(min-width:58rem){
+  #chapter.has-scene-media .chapter-layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.25rem}
+}
