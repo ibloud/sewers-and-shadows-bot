@@ -28,6 +28,16 @@ const assert = require('node:assert/strict');
   await page.setViewportSize({width:1440,height:1000});
   await page.locator('#chapter-replay').click();
   for(const name of ['Ask Violet','Follow Violet','Inspect the candle.','Use the candle','Begin the bounded'])await page.getByRole('button',{name,exact:false}).click();
+  // Every initial piece renders as a local vector, not a font glyph.
+  assert.equal(await page.locator('#board .chess-piece').count(),32);
+  assert.equal(await page.locator('#board .piece-white').count(),16);
+  assert.equal(await page.locator('#board .piece-black').count(),16);
+  assert.equal(await page.locator('[data-square="a1"]').evaluate(el=>el.classList.contains('light')),false);
+  assert.equal(await page.locator('[data-square="h1"]').evaluate(el=>el.classList.contains('light')),true);
+  for(const [square,name] of [['e1','king'],['d1','queen'],['a1','rook'],['c1','bishop'],['b1','knight'],['e2','pawn']]){
+    assert.match(await page.locator('[data-square="'+square+'"]').getAttribute('aria-label'),new RegExp('white '+name));
+    assert.equal(await page.locator('[data-square="'+square+'"] svg path').count()>0,true);
+  }
   await page.locator('#from').selectOption('e2');
   await page.locator('#action').selectOption('e2:e4::');
   assert.match(await page.locator('#selection').innerText(),/e2 → e4/);
