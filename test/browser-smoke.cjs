@@ -9,6 +9,24 @@ const assert = require('node:assert/strict');
   const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
   await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:4173');
   await page.evaluate(()=>sessionStorage.clear()); await page.reload();
+  // Decisions precede supplemental media, and each transition returns focus to the current scene.
+  for(const width of [390,820,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.locator('#chapter-replay').click();
+    await page.getByRole('button',{name:'Ask Violet',exact:false}).click();
+    assert.equal(await page.locator('#story-heading').evaluate(el=>el===document.activeElement),true);
+    const layout=await page.evaluate(()=>{
+      const heading=document.querySelector('#story-heading').getBoundingClientRect();
+      const choice=document.querySelector('#story-choices button').getBoundingClientRect();
+      const media=document.querySelector('#chapter-media');
+      return {headingTop:heading.top,choiceTop:choice.top,choiceBottom:choice.bottom,mediaAfter:!!(document.querySelector('#story-choices').compareDocumentPosition(media)&Node.DOCUMENT_POSITION_FOLLOWING),width:innerWidth,height:innerHeight};
+    });
+    assert(layout.headingTop>=0 && layout.headingTop<100,JSON.stringify(layout));
+    assert(layout.choiceTop>=0 && layout.choiceBottom<=layout.height,JSON.stringify(layout));
+    assert(layout.mediaAfter);
+  }
+  await page.setViewportSize({width:1440,height:1000});
+  await page.locator('#chapter-replay').click();
   for(const name of ['Ask Violet','Follow Violet','Inspect the candle.','Use the candle','Begin the bounded'])await page.getByRole('button',{name,exact:false}).click();
   await page.locator('#from').selectOption('e2');
   await page.locator('#action').selectOption('e2:e4::');
