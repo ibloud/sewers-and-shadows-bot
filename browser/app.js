@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  const page=window.EncounterPage;if(!page?.ready)return;
   const { Match, legalActions, narrate, BUILD, moveKey } = window.FloatPreview;
   const match = new Match();
   const $ = id => document.getElementById(id);
@@ -24,7 +25,7 @@
     return svg;
   }
   const abilities = {mirrorShift:'Mirror Shift',floatJump:'Float Jump',sewerSlide:'Sewer Slide',redBalloon:'Red Balloon',castleK:'Castle kingside',castleQ:'Castle queenside'};
-  let source = '', selection = null, actions = [], replay = 'live', busy = false;
+  let source = '', selection = null, actions = [], replay = 'live', busy = false, finalOutcome=null;
   const describe = m => `${m.from} → ${m.to}${m.special ? ' · '+abilities[m.special] : ''}${m.promotion ? ' · promote to '+names[m.promotion] : ''}`;
   const announce = text => { $('status').textContent = text; };
   function option(parent, value, label) { const o = document.createElement('option'); o.value=value; o.textContent=label; parent.append(o); }
@@ -43,7 +44,7 @@
     $('from').disabled=locked; $('action').disabled=locked || !source;
     $('confirm').disabled=locked || !selection;
     $('restart').disabled=busy; $('replay').disabled=busy; $('live').disabled=busy;
-    $('finish').disabled=match.completed || busy;
+    $('finish').disabled=busy||(!page.story&&match.completed);
     $('cancel').disabled=locked;
     $('selection').textContent=selection ? `Ready: ${describe(selection)}. Confirm or cancel.` : source ? `${source} selected. Choose a destination and ability.` : 'No move selected.';
   }
@@ -81,7 +82,7 @@
     const moves=actions.filter(m=>m.to===square);
     if (moves.length) { selection=moves[0]; render();$('action').focus();announce(`Selected ${describe(selection)}.${moves.length>1?' Other abilities are available in the destination menu.':''} Confirm or cancel.`);return; }
     const p=match.game.toJSON().squares[square];
-    if (p?.color==='w') {source=square;selection=null;render();$('action').focus();announce(`${square} selected. ${actions.length} legal actions. Choose a destination.`);}
+    if (p?.color==='w') {source=square;selection=null;render();$('board').querySelector('[data-square="'+square+'"]').focus({preventScroll:true});announce(`${square} selected. ${actions.length} legal actions. Choose a destination.`);}
     else {announce('No legal action selected. Choose a white piece or a highlighted destination. The board is unchanged.');}
   }
   function clear(message) {source='';selection=null;render();announce(message);}
@@ -97,19 +98,19 @@
       const result=match.play(submitted);busy=false;
       if(!result.ok){render();announce(result.reason);return;}
       try {$('narration').textContent=narrate(result.events);}catch{$('narration').textContent='Narration unavailable. Inspect the event history.';}
-      if(match.completed||match.history.length>=3){const outcome=match.game.status==='won-w'?'won':match.game.status==='won-b'?'lost':match.game.status==='draw'?'draw':'bounded';match.finish();render();window.ChapterBridge.complete(outcome);return;}
+      if(match.completed||(page.story&&match.history.length>=3)){finalOutcome=match.game.status==='won-w'?'won':match.game.status==='won-b'?'lost':match.game.status==='draw'?'draw':'bounded';match.finish();render();if(page.story){if(!page.complete(finalOutcome))announce('Unable to save the encounter result. Select Return to story to retry.');}else announce('Match complete: '+match.game.status+'. Replay or restart.');return;}
       clear(`Turn resolved. ${match.completed?'Match complete: '+match.game.status+'. Replay or restart.':'Turn '+match.game.turn+'. Choose your next move.'}`);
       $('from').focus();
     });
   });
-  $('restart').addEventListener('click',()=>{match.restart();replay='live';$('summary-panel').hidden=true;$('narration').textContent='Scripted narration appears after resolution.';clear('New match. Turn 1. Choose a white piece.');$('from').focus();});
-  $('finish').addEventListener('click',()=>{match.finish();if(window.ChapterBridge.complete('left'))return;clear('Match ended by you. No winner declared. Replay the snapshots or restart.');$('replay').focus();});
+  $('restart').addEventListener('click',()=>{match.restart();finalOutcome=null;replay='live';$('summary-panel').hidden=true;$('narration').textContent='Scripted narration appears after resolution.';clear('New match. Turn 1. Choose a white piece.');$('from').focus();});
+  $('finish').addEventListener('click',()=>{if(busy)return;match.finish();if(page.story){if(!page.complete(finalOutcome||'left')){render();announce('Unable to save the encounter result. Retry Return to story.');}return;}clear('Match ended by you. No winner declared. Replay the snapshots or restart.');$('game-history').open=true;$('replay').focus();});
   $('replay').addEventListener('change',()=>{replay=$('replay').value;source='';selection=null;render();announce(replay==='live'?'Live position. '+(match.completed?'Match complete.':'Choose your move.'):`Inspecting ${$('replay').selectedOptions[0].textContent}. Live match unchanged.`);});
   $('live').addEventListener('click',()=>{replay='live';render();announce('Live position. '+(match.completed?'Match complete. Replay or restart.':'Choose your move.'));$('from').focus();});
   $('summary-button').addEventListener('click',()=>{$('summary-panel').hidden=false;$('summary').value=JSON.stringify(match.summary(),null,2);$('summary').focus();});
   const body=`Build: ${BUILD}\nBrowser / OS:\nInput method (keyboard, pointer, assistive device):\nSteps to reproduce:\nExpected behavior:\nActual behavior:\nEvidence (remove private information):\n`;
   $('finding').href='https://github.com/ibloud/sewers-and-shadows-bot/issues/new?title='+encodeURIComponent('Float Chess finding')+'&body='+encodeURIComponent(body);
-  document.addEventListener('chapter-chess',()=>{match.restart();replay='live';clear('Violet plays white. Three turns, or leave at any time.');});
+  $('finish').textContent=page.story?'Return to story':'End match';
   for(const view of ['2d','3d'])$('view-'+view).addEventListener('click',()=>{ $('board').classList.toggle('fixed-3d',view==='3d');for(const v of ['2d','3d'])$('view-'+v).setAttribute('aria-pressed',String(view===v));});
-  $('build').textContent=BUILD;render();announce('Turn 1. Human versus Pennywise. Choose a white piece.');
+  $('build').textContent=BUILD;render();announce('Turn 1. Violet versus Pennywise. Choose a white piece.');
 })();

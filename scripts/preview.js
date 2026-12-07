@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { bundle } = require('./build.js');
 const assets = { '/': ['index.html', 'text/html'], '/index.html': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
-for(const f of ['chapter.js','story.js','cards.js','products.js','media.js','vendor/ink-full.js']) assets['/'+f]=[f,'text/javascript'];
+for(const f of ['float-chess.html','float-cards.html']) assets['/'+f]=[f,'text/html'];
+for(const f of ['encounter.js','chapter.js','story.js','cards.js','products.js','media.js','vendor/ink-full.js']) assets['/'+f]=[f,'text/javascript'];
 assets['/symbol.png']=['symbol.png','image/png'];
 const server = http.createServer((req, res) => {
   let url = new URL(req.url, 'http://localhost').pathname;
@@ -15,6 +16,7 @@ const server = http.createServer((req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'GET') { res.writeHead(405); return res.end(); }
   if (url === '/game.js') { res.setHeader('Content-Type', 'text/javascript; charset=utf-8'); return res.end(bundle()); }
+  if(/^\/story-art\/(derry-arrival|derry-deduction|derry-ending)\.webp$/.test(url)){res.setHeader('Content-Type','image/webp');return res.end(fs.readFileSync(path.join(__dirname,'..','browser',url.slice(1))));}
   if (!assets[url]) { res.writeHead(404); return res.end('Not found'); }
   const [file, type] = assets[url];
   res.setHeader('Content-Type', type + '; charset=utf-8');

@@ -1,0 +1,6 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),bridge=require('../browser/encounter.js');
+function storage(kind){let value=JSON.stringify({ink:'unchanged',pending:{kind,token:'abc'}});return {getItem:()=>value,setItem:(_,next)=>{value=next;}};}
+for(const kind of ['chess','cards'])test(kind+' result belongs only to the matching encounter',()=>{const s=storage(kind);assert.equal(bridge.valid(bridge.read(s),kind,'abc'),true);assert.equal(bridge.record(s,kind,'wrong','won'),false);assert.equal(bridge.record(s,kind,'abc','bogus'),false);assert.equal(bridge.record(s,kind,'abc','lost'),true);assert.equal(bridge.resolved(bridge.read(s),kind),'lost');assert.equal(bridge.read(s).ink,'unchanged');assert.equal(bridge.record(s,kind,'abc','won'),false);});
+test('abandonment never fabricates an engine outcome',()=>{const s=storage('chess');assert.equal(bridge.resolved(bridge.read(s),'chess'),'left');assert.equal(bridge.resolved(bridge.read(s),'cards'),'left');assert.equal(bridge.record(s,'cards','abc','bounded'),false);});
+test('storage failure does not authorize a return',()=>{const s=storage('chess');s.setItem=()=>{throw Error('blocked');};assert.equal(bridge.record(s,'chess','abc','won'),false);});

@@ -107,3 +107,38 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 .chess-piece.piece-black{fill:#151a16;stroke:#fff8e7}
 .destination-marker{position:absolute;right:0;bottom:0;font-size:.85rem;line-height:1;color:#fff;background:#075742;border:1px solid #fff;border-radius:50%;width:1rem;height:1rem;display:grid;place-items:center;font-weight:800}
 @media(forced-colors:active){.chess-piece{forced-color-adjust:none}.destination-marker{forced-color-adjust:none}}
+
+/* Dedicated play surfaces use the same palette and accessibility controls. */
+.game-page header{padding-block:.5rem}
+.game-page main{gap:1rem;padding-block:1rem}
+.game-page #game-shell{min-width:0}
+.game-page #play,.game-page #cards{width:100%;max-width:none}
+.game-page .play-header{align-items:center;margin-bottom:.65rem}
+.game-page .play-header h1{font-size:clamp(1.8rem,4vw,3rem);margin:0}
+.game-page .play-header .eyebrow{font-size:.85rem;margin:0}
+.game-page .game-players{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;border-block:1px solid var(--outline);padding:.5rem 0;font-weight:650}
+.game-page #status,.game-page #cards-status{max-width:none;margin:.65rem 0;padding:.55rem .8rem;background:var(--surface);border-left:4px solid var(--accent)}
+.game-page .play-layout{grid-template-columns:minmax(0,1.6fr) minmax(13rem,1fr);gap:1rem;margin-top:.5rem}
+.game-page .board-scroll{max-width:32rem;margin-inline:auto}
+.game-page #board-help{font-size:.9rem;margin:0 0 .5rem}
+.game-page .board .square{aspect-ratio:1;min-height:2.4rem}
+.game-page .board .chess-piece{width:min(100%,2.6rem);height:100%}
+.game-page .board .piece-slot{height:min(2.6rem,60%);min-height:1.5rem}
+.game-page .view-controls{margin-bottom:.4rem}
+.game-page .controls{padding:.8rem}
+.game-page .controls h3{margin:0}
+.game-page .controls label{margin:.5rem 0 .2rem}
+.game-page .controls #selection{margin:.65rem 0}
+.game-page .controls .actions>*{flex:1 1 6rem}
+.game-page .game-secondary{margin-top:1rem}
+.game-page .game-secondary .evidence{margin:0}
+.game-page #mode-note{font-size:.9rem}
+.game-page .hand-title{font-size:1.3rem;margin:.75rem 0 .5rem}
+.card-hand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55rem;margin:.5rem 0 1rem}
+.card-face{background:#f4efdf;color:#151a16;min-width:0;min-height:4.5rem;aspect-ratio:3/4;font-size:clamp(1.25rem,3vw,2rem);font-weight:750;padding:.3rem;border:3px solid transparent;overflow-wrap:normal}
+.card-face.red-suit{color:#8c1c29}
+.card-face[aria-pressed=true]{border-color:#bb7800;outline:3px solid var(--accent);outline-offset:2px}
+.game-page #card-choice{margin-bottom:.6rem}
+.game-page #card-return{margin-top:.75rem}
+@media(max-width:49rem){.game-page .play-layout{grid-template-columns:minmax(0,1fr)}.game-page .board-scroll{max-width:100%}}
+@media(max-width:35rem){.card-hand{grid-template-columns:repeat(3,minmax(0,1fr))}.game-page .play-header button{width:100%}}

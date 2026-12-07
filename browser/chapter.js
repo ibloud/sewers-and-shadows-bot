@@ -4,10 +4,10 @@
   const motion=$('symbol-motion'),mark=document.querySelector('.chapter-symbol'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function motionState(){motion.disabled=reduced.matches;$('symbol-motion-status').textContent=reduced.matches?'Symbol stays still because Reduce Motion is enabled.':motion.getAttribute('aria-pressed')==='true'?'Symbol animation paused.':'Symbol animation active.';}
   motion.addEventListener('click',()=>{const paused=motion.getAttribute('aria-pressed')!=='true';motion.setAttribute('aria-pressed',String(paused));motion.textContent=paused?'Resume symbol animation':'Pause symbol animation';mark.classList.toggle('motion-paused',paused);motionState();});if(reduced.addEventListener)reduced.addEventListener('change',motionState);else if(reduced.addListener)reduced.addListener(motionState);motionState();
-  let story=new inkjs.Story(window.DERRY_STORY), cachedText=[], cachedItem='', cachedScene='entry';
-  const save=()=>{try{sessionStorage.setItem('derry-story-v3',JSON.stringify({ink:story.state.ToJson(),text:cachedText,item:cachedItem,scene:cachedScene}));}catch{}};
+  let story=new inkjs.Story(window.DERRY_STORY), cachedText=[], cachedItem='', cachedScene='entry', pending=null, returned=false;
+  const save=()=>{try{sessionStorage.setItem(EncounterTransfer.KEY,JSON.stringify({ink:story.state.ToJson(),text:cachedText,item:cachedItem,scene:cachedScene,pending}));return true;}catch{return false;}};
   // Restore story choices, never infer an engine result from saved presentation.
-  try { const saved=sessionStorage.getItem('derry-story-v3');if(saved){const snapshot=JSON.parse(saved);story.state.LoadJson(snapshot.ink);cachedText=snapshot.text||[];cachedItem=snapshot.item||'';cachedScene=snapshot.scene||'entry';if(story.variablesState.$('cards_entered')&&!story.variablesState.$('cards_result')){story.variablesState.$('cards_result','left');story.ChoosePathString('cards_return');}else if(story.variablesState.$('encounter')&&!story.variablesState.$('result')){story.variablesState.$('result','left');story.ChoosePathString('return_scene');}}} catch {story=new inkjs.Story(window.DERRY_STORY);}
+  try { const saved=sessionStorage.getItem('derry-story-v3');if(saved){const snapshot=JSON.parse(saved);story.state.LoadJson(snapshot.ink);cachedText=snapshot.text||[];cachedItem=snapshot.item||'';cachedScene=snapshot.scene||'entry';if(story.variablesState.$('cards_entered')&&!story.variablesState.$('cards_result')){story.variablesState.$('cards_result',EncounterTransfer.resolved(snapshot,'cards'));story.ChoosePathString('cards_return');returned=true;}else if(story.variablesState.$('encounter')&&!story.variablesState.$('result')){story.variablesState.$('result',EncounterTransfer.resolved(snapshot,'chess'));story.ChoosePathString('return_scene');returned=true;}}} catch {story=new inkjs.Story(window.DERRY_STORY);}
 
   function showChoices(){
     const host=$('story-choices'),choices=story.currentChoices;
@@ -57,24 +57,19 @@
     $('chapter').classList.toggle('has-scene-media',hasMedia);
     showChoices();
     $('chapter-status').textContent=story.variablesState.$('ended')?'Chapter complete':'Chapter in progress';
-    save();
-    $('cards').hidden=!launchCards;
-    if(launchCards){$('play').hidden=true;document.dispatchEvent(new Event('chapter-cards'));if(advance)focusScene('cards-title');}
-    else if(launch){$('play').hidden=false;document.dispatchEvent(new Event('chapter-chess'));if(advance)focusScene('play-title');}
-    else {$('play').hidden=true;if(advance)focusScene('story-heading');}
-  }
-  window.ChapterBridge={
-    completeCards(result){
-      if(!story.variablesState.$('cards_entered')||story.variablesState.$('cards_result')||!['won','lost','draw','left'].includes(result))return false;
-      story.variablesState.$('cards_result',result);story.ChoosePathString('cards_return');render();return true;
-    },
-    complete(result){
-      if(!story.variablesState.$('encounter')||story.variablesState.$('result'))return false;
-      if(!['won','lost','draw','bounded','left'].includes(result))return false;
-      story.variablesState.$('result',result);story.ChoosePathString('return_scene');render();return true;
+    if(launchCards||launch){
+      const kind=launchCards?'cards':'chess';
+      pending={kind,token:typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)};
+      const route=()=>{if(save()){location.assign('./float-'+kind+'.html?encounter='+encodeURIComponent(pending.token));return;} $('chapter-status').textContent='Cannot save the story in this tab. Retry or leave the optional encounter.';};
+      const host=$('story-choices');host.replaceChildren();
+      const retry=document.createElement('button');retry.type='button';retry.textContent='Retry opening '+(launchCards?'Float Cards':'Float Chess');retry.addEventListener('click',route);
+      const leave=document.createElement('button');leave.type='button';leave.textContent='Leave encounter and continue the story';leave.addEventListener('click',()=>{pending=null;story.variablesState.$(launchCards?'cards_result':'result','left');story.ChoosePathString(launchCards?'cards_return':'return_scene');render();});
+      host.append(retry,leave);route();return;
     }
-  };
-
-  $('chapter-replay').addEventListener('click',()=>{story=new inkjs.Story(window.DERRY_STORY);cachedScene='entry';cachedText=[];cachedItem='';render();});
-  render(false);
+    pending=null;save();
+    if(advance)focusScene('story-heading');
+  }
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+  $('chapter-replay').addEventListener('click',()=>{story=new inkjs.Story(window.DERRY_STORY);cachedScene='entry';cachedText=[];cachedItem='';pending=null;render();});
+  render(returned);
 })();
