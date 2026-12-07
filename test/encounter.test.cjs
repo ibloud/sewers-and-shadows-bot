@@ -18,3 +18,15 @@ test('dedicated routes load their own scripts, not the story or other game',()=>
    assert.ok(fs.readFileSync('scripts/preview.js','utf8').includes(route));
  }
 });
+
+test('chess rules belong on the dedicated game page only',()=>{
+ const fs=require('node:fs');
+ const story=fs.readFileSync('browser/index.html','utf8');
+ const chess=fs.readFileSync('browser/float-chess.html','utf8');
+ assert.ok(!story.includes('id="help"'));
+ assert.ok(!story.includes('href="#help"'));
+ assert.ok(!story.includes('Feeding Frenzy'));
+ assert.ok(chess.includes('id="help"')&&chess.includes('Feeding Frenzy'));
+ assert.ok(chess.includes('Input &amp; rules'));
+ assert.ok(story.includes('02 / OPTIONAL PORTFOLIO EXERCISE'));
+});
