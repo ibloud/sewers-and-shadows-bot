@@ -88,11 +88,20 @@ class Match {
     this.opponent = this.completed ? null : chooseOpponent(this.game);
     return { ok: true, events: clone(events) };
   }
+  resign() {
+    if (this.completed) return { ok: false };
+    const result = this.game.resign('w');
+    if (!result.ok) return result;
+    this.completed = true;
+    this.opponent = null;
+    return result;
+  }
   finish() { this.completed = true; } // Presentation/session end; never claims an engine win.
   summary() {
     return { build: BUILD, rules: 'Float Chess engine at 8140e08b92240eeaf53485964348d91547f97bc9',
       mode: 'Violet (player, white) vs Pennywise (black), heuristic opponent',
       status: this.game.status === 'active' && this.completed ? 'Ended by visitor; no winner declared' : this.game.status,
+      ...(this.game.status === 'resigned-w' ? { winner: 'b', winCondition: 'resignation' } : {}),
       publication: 'Local preview only; no identity, signature or publication', turns: clone(this.history) };
   }
 }
