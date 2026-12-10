@@ -46,6 +46,7 @@
     $('restart').disabled=busy; $('replay').disabled=busy; $('live').disabled=busy;
     $('finish').disabled=busy||(!page.story&&match.completed);
     $('cancel').disabled=locked;
+    $('resign').disabled=locked;
     $('selection').textContent=selection ? `Ready: ${describe(selection)}. Confirm or cancel.` : source ? `${source} selected. Choose a destination and ability.` : 'No move selected.';
   }
   function drawBoard() {
@@ -102,6 +103,16 @@
       clear(`Turn resolved. ${match.completed?'Match complete: '+match.game.status+'. Replay or restart.':'Turn '+match.game.turn+'. Choose your next move.'}`);
       $('from').focus();
     });
+  });
+  $('resign').addEventListener('click',()=>{
+    if(busy||match.completed||replay!=='live')return;
+    if(!window.confirm('Resign this match? Your opponent wins.'))return;
+    const result=match.resign();
+    if(!result.ok)return;
+    finalOutcome='lost';
+    clear('You resigned. Black wins. The king is expendable. Your right to walk away is not.');
+    if(page.story){if(!page.complete(finalOutcome))announce('Resignation recorded locally. Select Return to story to retry the encounter result.');return;}
+    $('game-history').open=true;$('summary-button').focus();
   });
   $('restart').addEventListener('click',()=>{match.restart();finalOutcome=null;replay='live';$('summary-panel').hidden=true;$('narration').textContent='Scripted narration appears after resolution.';clear('New match. Turn 1. Choose a white piece.');$('from').focus();});
   $('finish').addEventListener('click',()=>{if(busy)return;match.finish();if(page.story){if(!page.complete(finalOutcome||'left')){render();announce('Unable to save the encounter result. Retry Return to story.');}return;}clear('Match ended by you. No winner declared. Replay the snapshots or restart.');$('game-history').open=true;$('replay').focus();});
