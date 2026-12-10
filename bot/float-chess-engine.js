@@ -301,6 +301,14 @@ class FloatChessGame {
   }
 
   /** Board snapshot as simple algebraic-keyed object, for rendering. */
+  // A resignation is terminal, not a simulated move or a checkmate.
+  resign(color) {
+    if (!['w', 'b'].includes(color) || this.status !== 'active') return { ok: false };
+    this.status = 'resigned-' + color;
+    this.pending = { w: null, b: null };
+    return { ok: true, winner: color === 'w' ? 'b' : 'w', reason: 'resignation' };
+  }
+
   toJSON() {
     const squares = {};
     for (let r = 0; r < 8; r++) {
