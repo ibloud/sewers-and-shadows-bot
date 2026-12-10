@@ -1,6 +1,6 @@
 # Sewers & Shadows
 
-A layered Discord chess-variant prototype maintained within the Loptr Lab ecosystem. See [bot setup, commands, and limitations](bot/README.md).
+A browser-first chess-variant prototype maintained within the Loptr Lab ecosystem. Roomy is the community platform; the [retired Discord source](bot/README.md) is historical reference, not an active integration.
 
 ## Free non-commercial fan demonstration
 
@@ -20,7 +20,7 @@ npm start
 # Open http://127.0.0.1:4173
 ```
 
-Use Play, select a white piece and destination, then Confirm & resolve. Input & rules is available before and during play. Cancel/Escape clears a selection; restart, local summary preview and snapshot replay are included. Refresh discards the in-memory session. The original Discord bot remains separate historical functionality.
+Use Play, select a white piece and destination, then Confirm & resolve. Input & rules is available before and during play. Cancel/Escape clears a selection; confirmed Resign records a loss, End match/Return to story without resigning leaves without a winner, and Restart resets the session. Local summary preview and snapshot replay are included. Refresh discards the in-memory session. The original Discord bot remains separate historical functionality.
 
 [Review evidence and Roomy plan](docs/REVIEW.md) · [Optional Handshake exercise and case-study draft](docs/CASE_STUDY.md) · [Provenance](docs/PROVENANCE.md)
 

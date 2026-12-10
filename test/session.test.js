@@ -77,3 +77,24 @@ test('narration receives copied results and cannot submit a move', () => {
   assert(!m.history[0].events.some(e=>e.type==='fabricated'));
   assert.deepEqual(m.game.toJSON(),board);
 });
+
+test('resignation is a terminal loss without resolving either pending move', () => {
+  const m = new Match();
+  const before = structuredClone(m.game.toJSON().squares);
+  assert.deepEqual(m.resign(), { ok: true, winner: 'b', reason: 'resignation' });
+  assert.equal(m.completed, true);
+  assert.equal(m.game.status, 'resigned-w');
+  assert.equal(m.summary().winner, 'b');
+  assert.equal(m.summary().winCondition, 'resignation');
+  assert.deepEqual(m.game.toJSON().squares, before);
+  assert.equal(m.history.length, 0);
+  assert.equal(m.opponent, null);
+  assert.equal(m.resign().ok, false);
+  assert.equal(m.play({ from: 'e2', to: 'e4' }).ok, false);
+  m.restart();
+  assert.equal(m.completed, false);
+  assert.equal(m.summary().winCondition, undefined);
+  m.finish();
+  assert.equal(m.resign().ok, false);
+  assert.match(m.summary().status, /no winner declared/);
+});
