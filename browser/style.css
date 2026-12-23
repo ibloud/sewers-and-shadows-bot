@@ -59,7 +59,7 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 #chapter .chapter-heading{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;justify-content:space-between;margin-bottom:.65rem}
 #chapter .chapter-heading h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.65rem,3vw,2.3rem);font-weight:500}
 #chapter-status{font-size:.85rem;color:var(--muted);margin:0}
-#story-text p{margin:.7rem 0}
+#story-text p{max-width:none;margin:.7rem 0}
 #story-choices{margin-block:1.25rem;gap:.55rem}
 #story-choices button{text-align:left;min-height:2.4rem;max-width:100%;padding:.65rem .9rem;background:#181a18}
 #story-choices button:hover:enabled{background:var(--surface)}
