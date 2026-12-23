@@ -58,13 +58,13 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 #chapter{max-width:72ch;justify-self:center;background:var(--surface);border:1px solid var(--outline);border-radius:.9rem;padding:clamp(1rem,3vw,1.75rem)}
 #chapter .chapter-heading{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;justify-content:space-between;margin-bottom:.65rem}
 #chapter .chapter-heading h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.65rem,3vw,2.3rem);font-weight:500}
-#chapter-status{font-size:.85rem;color:var(--muted);margin:0}
-#story-text p{max-width:64ch;margin:.7rem 0}
+#chapter-status{font-size:1rem;line-height:1.7;color:var(--muted);margin:0}
+#story-text p{max-width:none;margin:.7rem 0;font-size:1rem;line-height:1.7}
 #story-choices{margin-block:1.25rem;gap:.55rem}
 #story-choices button{text-align:left;min-height:2.4rem;max-width:100%;padding:.65rem .9rem;background:#181a18}
 #story-choices button:hover:enabled{background:var(--surface)}
 #chapter .chapter-footer{border-top:1px solid var(--outline);padding-top:.8rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
-#chapter .chapter-footer p{font-size:.9rem;margin:0;color:var(--muted);flex:1 1 15rem}
+#chapter .chapter-footer p{font-size:1rem;line-height:1.7;margin:0;color:var(--muted);flex:1 1 15rem}
 #chapter-replay{font-size:.9rem}
 #chapter #item-preview{margin-block:1rem;background:var(--bg);border-radius:.5rem}
 #chapter #item-preview h3{margin-top:0}
@@ -75,7 +75,7 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 
 .chapter-exits{width:100%;border-top:1px solid var(--outline);padding-top:.65rem}.chapter-exits button{font-weight:400;background:transparent}
 
-#chapter-art{margin:1.25rem 0;border:1px solid var(--outline);border-radius:.75rem;padding:.6rem;min-width:0}#chapter-art[hidden]{display:none}#chapter-art img{display:block;width:100%;height:auto;border-radius:.45rem}#chapter-art figcaption{font-size:.9rem;color:var(--muted);line-height:1.55;margin:.65rem .25rem .2rem}
+#chapter-art{margin:1.25rem 0;border:1px solid var(--outline);border-radius:.75rem;padding:.6rem;min-width:0}#chapter-art[hidden]{display:none}#chapter-art img{display:block;width:100%;height:auto;border-radius:.45rem}#chapter-art figcaption{font-size:1rem;color:var(--muted);line-height:1.7;margin:.65rem .25rem .2rem}
 
 /* Keep narrative and its next decisions together; media is supplemental. */
 #chapter{max-width:none;width:100%}
@@ -92,7 +92,7 @@ header nav a{display:inline-flex;align-items:center;min-height:2.4rem}
 #chapter-media{display:grid;gap:.75rem}
 #chapter-media #chapter-art,#chapter-media #item-preview{margin:0}
 #chapter-media #chapter-art img,#chapter-media #item-preview img{max-height:12rem;width:100%;object-fit:contain}
-#chapter-media #chapter-art figcaption{font-size:.85rem}
+
 #chapter .chapter-footer{margin-block-start:1rem}
 @media(min-width:58rem){
   #chapter.has-scene-media .chapter-layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.25rem}
